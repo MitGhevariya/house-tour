@@ -30,12 +30,19 @@ dialog{color:inherit;background:#fffef9;padding:24px;border:0;border-radius:20px
 @media(max-width:820px){#switch button{font-size:12px;padding:0 9px}#actions button{padding:0 7px}h1{font-size:15px}#nav{max-width:162px}#nav select{width:114px}}
 @media(max-width:720px){#switch{top:61px}#brand{top:13px;left:13px}#brand small{font-size:10.5px}#actions{top:9px;right:10px;padding:2px}#actions button{height:35px}#tools{bottom:19px}#tags button{font-size:9px;height:21px;padding:0 6px}#switch button{height:33px}#tools button{font-size:12px;padding:0 7px;min-width:33px}.walking #nav{left:10px;top:9px;padding:4px}.walking #switch{top:auto;bottom:13px}.walking #pad{bottom:81px;left:20px}.walking #how{bottom:78px;left:auto;right:12px;transform:none;font-size:11px}#how span{display:none}#location{padding:0;margin:0;border:0}}
 @media(max-height:520px){#switch{top:7px;bottom:auto!important}#brand,#hint,#how,#actions span,.walking #actions{display:none}#tools{bottom:6px}#tools button,#switch button,#actions button{height:30px;font-size:12px}#actions{top:7px}#tags button{font-size:9px;height:19px}#nav{max-width:131px}#nav select{max-width:85px}#nav #start{display:none}.walking #pad{width:90px;height:90px;bottom:15px;left:20px}.walking #how{display:none}}
-@media(max-width:720px) and (min-height:600px){body:not(.walking) #hint{display:block;left:0;right:0;text-align:center;bottom:94px;font-size:0}#hint b{font-size:13px}} </style></head><body>
+@media(max-width:720px) and (min-height:600px){body:not(.walking) #hint{display:block;left:0;right:0;text-align:center;bottom:94px;font-size:0}#hint b{font-size:13px}} 
+.exterior #tags,.exterior #labels,.exterior #tools .sep:last-of-type,.exterior #hint{display:none!important}
+#outsideNote{display:none}.exterior #outsideNote{display:block;position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:#fffefaed;padding:8px 15px;border-radius:22px;font-size:12px;text-align:center;width:max-content;max-width:90%;pointer-events:none}
+@media(max-width:960px){#brand svg{display:none}#brand h1{font-size:14px}#switch button{padding:0 8px}}
+@media(max-width:800px){#switch button{padding:0 7px;font-size:12px;gap:4px}#switch svg{display:none}}
+@media(max-width:370px){#switch button{padding:0 5px}}
+@media(max-height:520px){.exterior #outsideNote{display:none}}
+</style></head><body>
 <canvas id="view" aria-label="Interactive 3D house"></canvas><div id="loading">Preparing your walkthrough…<br><small>If this message stays on screen, open the file in Chrome or Edge with WebGL enabled.</small></div>
-<div id="tags"></div>
+<div id="outsideNote">Exterior concept · Drag to rotate · Scroll or pinch to zoom</div><div id="tags"></div>
 <div id="brand"><svg viewBox="0 0 36 36"><path d="M3 12 18 4l15 8v15l-15 6-15-6zM3 12l15 7 15-7M18 19v14M10 9l15 7v14M11 30V16l14-8"/></svg><div><h1>Three-bedroom home</h1><small>Interactive floor plan · Estimated scale</small></div></div>
 <div id="switch" class="panel">
-<button id="orbit"><svg viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10"/></svg>3D view</button>
+<button id="exterior"><svg viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 9v12h14V9M10 21v-8h4v8"/></svg>Exterior</button><button id="orbit"><svg viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10"/></svg>3D view</button>
 <button id="plan"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 13h5m3 0h4V3m0 10v3m0 3v2"/></svg>Plan</button>
 <button id="walk"><svg viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m6 12 2-3 5-2 3 5 4 1m-7-6-2 7 4 3 1 5m-5-8-2 5-4 2"/></svg>Walk</button></div>
 <div id="actions" class="panel">
@@ -50,11 +57,11 @@ dialog{color:inherit;background:#fffef9;padding:24px;border:0;border-radius:20px
 <div id="nav" class="panel"><div><select id="jump" title="Go to room" aria-label="Go to room"></select><button id="minimize" title="Toggle map" aria-label="Toggle map"><svg viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg></button></div><canvas id="map" width="606" height="505" title="Click the map to move"></canvas><button id="start">Return to entrance</button></div>
 <div id="pad" title="Drag to move"><div id="knob"></div></div>
 <div id="how"><strong id="location"></strong><span>W A S D to move · </span>Drag to look<span> · Esc to exit</span></div>
-<dialog id="help"><h2>Explore the house</h2><p><b>3D view</b> · Drag to rotate, hold Shift while dragging to pan, and scroll or pinch to zoom. Choose Plan for a top view.</p>
+<dialog id="help"><h2>Explore the house</h2><p><b>Exterior</b> · Drag to see every side. The roof, facade and landscaping are design suggestions based on the floor plan.</p><p><b>3D view</b> · Drag to rotate, hold Shift while dragging to pan, and scroll or pinch to zoom. Choose Plan for a top view.</p>
 <p><b>Walk</b> · Start at the front verandah or select a room label. Drag to look around. Move with W A S D or the on-screen joystick. The up and down arrows move you forward and back. The left and right arrows turn you.</p>
 <p>Click the map or use its room menu to jump. Press R to restart or Esc to return to the overview.</p>
 <p><b>Estimated scale</b> · The drawing has no marked dimensions. This concept uses 34 image pixels per metre, an approximate 2.8 m ceiling and a 1.59 m eye height. Openings, finishes and furniture are illustrative. Check measurements before using this for construction.</p>
-<p>The GLB download includes full walls and furnishings with the ceiling removed for viewing.</p><button id="close">Got it</button></dialog>
+<p>Download the GLB in Exterior mode for the roof and garden. Other views export the open-top model.</p><button id="close">Got it</button></dialog>
 
 <script>/* The MIT License
 
@@ -3621,6 +3628,97 @@ layer=garden;box(300,-11,250,5000,3,5000,'#abc29a')
 for(let j=0;j<90;j++){let a=j*2.4,r=480+rand()*310,x=300+Math.cos(a)*r,z=250+Math.sin(a)*r*.86;round(x,-8,z,8,73,8,wood);oval(x,27,z,75+rand()*100,60+rand()*92,94,['#567e50','#68865a','#849e62'][j%3])}
 
 
+const outside=group('Exterior concept',scene),land=group('Planting and paving',scene)
+const graphite='#303b3d', chalk='#f7efdf', cedar='#995030', slate='#536063',sand='#cebca6'
+layer=outside
+function slab(a,b,c,d,y,h,col){box((a+c)/2,y,(b+d)/2,c-a,h,d-b,col)}
+// Flat roofs step around the original footprint
+for(let [a,b,c,d,h] of [[7,112,162,256,106],[36,256,162,371,106],[35,5,220,112,106],[220,35,406,160,106],[406,6,599,240,109],[162,112,406,423,111],[406,240,569,423,111]]){
+ slab(a-7,b-7,c+7,d+7,95,4,graphite)
+ slab(a-5,b-5,c+5,d+5,99,h-99,chalk)
+ slab(a-6,b-6,c+6,d+6,h,1.4,slate)
+}
+// Raised central volume and a cantilevered porch
+slab(167,206,354,426,112,14,sand)
+slab(163,202,358,430,126,2,graphite)
+slab(151,419,366,507,92,4,cedar)
+slab(149,420,368,509,96,3,graphite)
+slab(152,425,365,506,99,10,chalk)
+slab(151,426,366,507,109,1.6,slate)
+for(let x of [168,349]){
+ box(x,0,489,15,96,16,graphite)
+ for(let j=-5;j<7;j+=3)box(x+j,0,498,2,94,2,light)
+}
+for(let x=299;x<341;x+=5)box(x,0,489,2.4,93,7,cedar)
+for(let x=153;x<365;x+=6)box(x,91,465,1,1.3,80,wood)
+for(let x of [188,266,321])round(x,90,458,6,1.5,6,ivory)
+for(let [l,r,p] of [[171,206,423],[65,99,112]]){
+ box((l+r)/2,0,p,r-l,74,4,dark)
+ for(let y=1;y<73;y+=6)box((l+r)/2,y,p+2.5,r-l-1,5.55,2,cedar)
+ box(r-5,26,p+4.5,1.2,22,2,brass)
+}
+for(let [l,r,z0] of [[206,235,427],[431,465,427],[545,572,427],[34,56,375]]){
+ box((l+r)/2,0,z0,r-l,95,2,wood)
+ for(let i=l;i<r;i+=3)box(i,0,z0+2,1.7,95,2.8,light)
+}
+for(let [x,z0] of [[220,432],[448,432],[557,432],[45,380]]){
+ box(x,45,z0,5,15,4,graphite);box(x,49,z0+2,4,7,1,'#ffe3a7')
+}
+function frameWin(a,b,p,side=0,low=28,normal=1){
+ let x=(a+b)/2,w=b-a
+ function piece(i,y,j,len,h,dep,col){if(side)box(p+j*normal,y,i,dep,h,len,col);else box(i,y,p+j*normal,len,h,dep,col)}
+ piece(x,low,0,w,79-low,1,'#486267')
+ piece(x,low+2,.7,w-3,75-low,1,'#789599')
+ for(let i=0,n=Math.ceil(w/27);i<=n;i++)piece(a+w*i/n,low,2,1.7,80-low,3,ink)
+ for(let y of [low,78])piece(x,y,2,w+3,2,4,ink)
+ piece(x,low-2,2,w+7,2,8,sand)
+ piece(x,82,5,w+10,2.7,15,graphite)
+}
+for(let [l,r,p] of [[237,317,427],[371,427,427],[468,543,427],[58,136,375]])frameWin(l,r,p)
+for(let [l,r,p,y] of [[35,131,603,28],[178,220,603,52],[259,287,573,52],[320,340,573,28]])frameWin(l,r,p,1,y)
+for(let [l,r,p,y] of [[454,564,2,28],[243,320,31,28],[361,391,31,52],[119,149,1,28],[176,205,1,52]])frameWin(l,r,p,0,y,-1)
+for(let [l,r,p] of [[282,340,32],[145,176,3]])frameWin(l,r,p,1,28,-1)
+// Stepped entry, terraces, planting beds
+layer=land
+box(300,-12,250,6000,4,6000,'#8ca86b')
+slab(160,497,356,509,-8,7,stone)
+slab(155,509,362,520,-8,4,stone)
+for(let k=0;k<8;k++)slab(171,521+k*19,241,538+k*19,-8,1,stone)
+slab(-2000,674,2000,690,-8,1.2,sand);slab(-2000,690,2000,850,-8,1,slate)
+function bush(x,z0,r){
+ for(let i=0;i<5;i++)oval(x+(rand()-.5)*r,-9,z0+(rand()-.5)*r,r, r*(.7+rand()*.65),r,['#47673c','#668849','#90a752','#537b45','#738d47'][i])
+}
+for(let [l,r,p] of [[38,145,391],[377,573,444],[265,362,543],[32,208,-23],[406,604,-22]]){
+ slab(l,p-14,r,p+14,-8,2,dark)
+ for(let x=l;x<r;x+=16)bush(x,p,13+rand()*6)
+ for(let x=l;x<r;x+=7)oval(x,5+rand()*4,p+6,3,3,3,rand()>.4?'#f5e6b1':'#e67d49')
+}
+for(let z0=-42;z0<550;z0+=23)for(let x of [-78,684])bush(x,z0,22)
+for(let x=-73;x<690;x+=22)bush(x,-98,24)
+for(let [x,z0] of [[-16,414],[630,471],[-26,19],[658,72],[320,-50]]){
+ round(x,-8,z0,6,79,6,wood)
+ for(let j=0;j<24;j++)oval(x+(rand()-.5)*53,48+rand()*42,z0+(rand()-.5)*53,38,42,38,['#446d49','#6d924e','#86a956','#557e47'][j%4])
+}
+for(let x of [158,253])for(let p of [548,632]){
+ box(x,-8,p,4,18,4,graphite);box(x,10,p,4,4,4,ivory);box(x,14,p,4,1,4,graphite)
+}
+const street=new T.PerspectiveCamera(35,1,.12,320)
+const skyMap=pattern(256,(c,n)=>{let g=c.createLinearGradient(0,0,0,n);g.addColorStop(0,'#84bee3');g.addColorStop(.63,'#e4f2f3');g.addColorStop(1,'#f6efe1');c.fillStyle=g;c.fillRect(0,0,n,n)})
+function facade(){
+ let aspect=innerWidth/innerHeight
+ street.aspect=aspect;street.fov=aspect<1?49:34;street.updateProjectionMatrix()
+ let target=V(303,42,248),dir=new T.Vector3(Math.sin(az)*Math.cos(tilt),Math.sin(tilt),Math.cos(az)*Math.cos(tilt))
+ let right=new T.Vector3(Math.cos(az),0,-Math.sin(az)),up=new T.Vector3().crossVectors(dir,right)
+ let radius=0,fy=Math.tan(street.fov*Math.PI/360),fx=fy*aspect
+ for(let p of bounds)for(let y of [-.3,3.8]){
+ let q=p.clone().setY(y).sub(target)
+ radius=Math.max(radius,q.dot(dir)+Math.max(Math.abs(q.dot(right))/(fx*.88),Math.abs(q.dot(up))/(fy*.71)))
+ }
+ street.position.copy(target).addScaledVector(dir,radius/zoom)
+ street.lookAt(target);renderer.render(scene,street)
+}
+
+
 // Batch static surfaces by finish. Retain real-world scale in the exported scene.
 function batch(root){
  const sets=new Map()
@@ -3648,7 +3746,7 @@ function batch(root){
  o.castShadow=!m.transparent&&root!==ceiling&&root!==garden;o.receiveShadow=!m.transparent
  }
 }
-for(let g of [shell,upper,caps,furnishings,ceiling,shade,garden])batch(g)
+for(let g of [shell,upper,caps,furnishings,ceiling,shade,garden,outside,land])batch(g)
 const $=id=>document.getElementById(id),cv=$('view'),ctx=$('map').getContext('2d')
 const renderer=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true})
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false
@@ -3728,7 +3826,7 @@ function overhead(){
  }
 }
 function draw(){
- if(mode==='walk'){
+ if(mode==='exterior'){facade()}else if(mode==='walk'){
  eye.position.copy(V(x,54,z));eye.rotation.set(pitch,-yaw,0,'YXZ');locate();mini();renderer.render(scene,eye)
  }else{overhead();renderer.render(scene,orbit)}
  dirty=false
@@ -3737,14 +3835,18 @@ function clearMotion(){keys={};joy=[0,0];stick=null;drag=null;$('knob').style.tr
 function setMode(m,i){
  clearMotion();mode=m;let walk=m==='walk';document.body.classList.toggle('walking',walk);document.body.classList.toggle('flat',m==='plan')
  if(walk&&i!=null){let r=rooms[i];x=r[3];z=r[4];yaw=r[5];pitch=-.14}
- for(let id of ['walk','orbit','plan'])$(id).setAttribute('aria-pressed',m===id)
- upper.visible=ceiling.visible=garden.visible=walk;caps.visible=!walk;scene.background=walk?new T.Color('#cee6ed'):null
- scene.fog=walk?new T.FogExp2(0xe1ede7,.026):null
- sky.intensity=walk?2.43:1.87;sun.intensity=walk?1.28:1.93
+ for(let id of ['walk','orbit','plan','exterior'])$(id).setAttribute('aria-pressed',m===id)
+ let extView=m==='exterior'
+ document.body.classList.toggle('exterior',extView)
+ outside.visible=extView;land.visible=extView||walk;garden.visible=walk
+ upper.visible=ceiling.visible=extView||walk;caps.visible=!walk&&!extView
+ scene.background=extView?skyMap:walk?new T.Color('#cee6ed'):null
+ scene.fog=extView?new T.Fog(0xe5efef,45,120):walk?new T.FogExp2(0xe1ede7,.026):null
+ sky.intensity=walk?2.43:1.87;sun.intensity=walk?1.28:extView?2.27:1.93;sun.position.set(-8,extView?10:16,extView?13:7)
  renderer.shadowMap.needsUpdate=true;dirty=true
 }
-function reset(){panX=panY=0;zoom=1;az=-.24;tilt=1.02;dirty=true}
-function scaleBy(k){let prev=zoom;zoom=Math.max(.6,Math.min(5,zoom*k));panX*=zoom/prev;panY*=zoom/prev;dirty=true}
+function reset(){if(mode==='exterior'){az=.34;tilt=innerWidth<720?.38:.185;zoom=1;dirty=true;return}panX=panY=0;zoom=1;az=-.24;tilt=1.02;dirty=true}
+function scaleBy(k){let prev=zoom;zoom=Math.max(.6,Math.min(mode==='exterior'?1.85:5,zoom*k));panX*=zoom/prev;panY*=zoom/prev;dirty=true}
 function tick(now){
  let dt=Math.min(.08,(now-last)*.001);last=now
  if(mode==='walk'&&!$('help').open){
@@ -3762,7 +3864,7 @@ rooms.forEach(([name],i)=>{
 $('jump').onchange=e=>{setMode('walk',Number(e.target.value));e.target.blur()}
 $('map').onclick=e=>{let b=e.target.getBoundingClientRect(),a=(e.clientX-b.left)*606/b.width,c=(e.clientY-b.top)*505/b.height
  if(free(a,c)){x=a;z=c;dirty=true}else{let i=rooms.findIndex(r=>a>=r[6]&&a<=r[8]&&c>=r[7]&&c<=r[9]);if(i>=0)setMode('walk',i)}}
-$('walk').onclick=()=>setMode('walk',0);$('orbit').onclick=()=>{reset();setMode('orbit')};$('plan').onclick=()=>{reset();setMode('plan')}
+$('exterior').onclick=()=>{setMode('exterior');reset()};$('walk').onclick=()=>setMode('walk',0);$('orbit').onclick=()=>{setMode('orbit');reset()};$('plan').onclick=()=>{setMode('plan');reset()}
 $('home').onclick=reset;$('in').onclick=()=>scaleBy(1.2);$('out').onclick=()=>scaleBy(1/1.2)
 $('labels').onclick=()=>{$('labels').setAttribute('aria-pressed',showTags=!showTags);dirty=true}
 $('info').onclick=()=>{clearMotion();$('help').showModal()};$('close').onclick=()=>$('help').close()
@@ -3788,7 +3890,7 @@ cv.onpointermove=e=>{
  let dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY
  if(pinch){if(mode!=='walk'&&start>0)scaleBy(dist()/start);return}
  if(mode==='walk'){yaw-=dx*.005;pitch=T.MathUtils.clamp(pitch-dy*.005,-1.4,1.4)}
- else if(drag.pan||mode==='plan'){panX+=dx;panY+=dy}
+ else if(mode==='exterior'){az-=dx*.007;tilt=T.MathUtils.clamp(tilt+dy*.005,.035,1.5)}else if(drag.pan||mode==='plan'){panX+=dx;panY+=dy}
  else{az-=dx*.006;tilt=T.MathUtils.clamp(tilt+dy*.005,.19,1.55)}
  dirty=true
 }
@@ -3802,9 +3904,10 @@ function joystick(e){
 $('pad').onpointerdown=e=>{stick=e.pointerId;$('pad').setPointerCapture(stick);joystick(e)};$('pad').onpointermove=joystick
 $('pad').onlostpointercapture=()=>{stick=null;joy=[0,0];$('knob').style.transform=''}
 window.addEventListener('resize',adjust)
-adjust();setMode('orbit');draw();$('loading').remove();requestAnimationFrame(tick)
+adjust();setMode('exterior');reset();draw();$('loading').remove();requestAnimationFrame(tick)
 async function exportHouse(){
  let clone=house.clone();clone.children.forEach(o=>o.visible=o.name!=='Cutaway edges'&&o.name!=='Ceilings')
+ if(mode==='exterior'){clone.add(outside.clone(),land.clone())}
  return await new GLTFExporter().parseAsync(clone,{binary:true,onlyVisible:true})
 }
 $('save').onclick=async()=>{
